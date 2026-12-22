@@ -1,0 +1,45 @@
+name: Build Horizon Mod (.hmod)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust & wasm32 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install cargo-horizon-mod
+        run: |
+          cargo install --locked \
+            --git https://github.com/horizon-rust/horizon \
+            --rev f1bb66f353cf67f2aa4665293fc75c8d91186fc7 \
+            cargo-horizon-mod
+
+      - name: Fetch official Horizon SDK
+        run: |
+          git clone --depth 1 https://github.com /tmp/horizon-template
+          cp -r /tmp/horizon-template/.horizon ./.horizon
+
+      - name: Build .hmod (WebAssembly)
+        run: cargo horizon-mod build --wasm
+
+      - name: Validate .hmod package
+        run: cargo horizon-mod check target/horizon-mod/opensource_chaos.hmod
+
+      - name: Upload .hmod artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: opensource_chaos-hmod
+          path: target/horizon-mod/opensource_chaos.hmod
