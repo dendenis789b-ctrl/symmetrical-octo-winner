@@ -1,0 +1,7 @@
+{
+  "template": "minecraft:nether_portal",
+  "properties": {
+    "hardness": -1.0,
+    "light_level": 11
+  }
+}

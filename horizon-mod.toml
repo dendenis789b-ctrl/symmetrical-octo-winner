@@ -1,0 +1,9 @@
+id = "opensource_chaos"
+name = "OpenSource Chaos & Delete Cube"
+version = "1.0.0"
+description = "Delete Cube boss, broken grass portal, Blender hotkey cannon, KPP turnstile and Bodycam mode."
+authors = ["User"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]

@@ -1,0 +1,13 @@
+{
+  "block.opensource_chaos.broken_realistic_grass": "Broken Realistic Grass",
+  "block.opensource_chaos.error_portal_grid": "Error Portal Grid",
+  "block.opensource_chaos.kpp_turnstile": "Checkpoint Turnstile",
+  "block.opensource_chaos.gcc_compiler_block": "GCC Compiler Furnace",
+  "block.opensource_chaos.viewport_gray_cube": "Viewport Gray Cube",
+  "item.opensource_chaos.blender_hotkey_cannon": "Blender Hotkey Cannon",
+  "item.opensource_chaos.rustc_sword": "rustc Compiler Sword",
+  "item.opensource_chaos.bodycam_unit": "AXON BODY 4 Bodycam",
+  "item.opensource_chaos.f12_render_key": "F12 Render Key",
+  "item.opensource_chaos.kpp_pass": "Checkpoint Paper Pass",
+  "item.opensource_chaos.audacity_earrape_potion": "Audacity Clipping Potion"
+}

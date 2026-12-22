@@ -1,0 +1,13 @@
+{
+  "block.opensource_chaos.broken_realistic_grass": "Сломанная реалистичная трава",
+  "block.opensource_chaos.error_portal_grid": "Сетка ошибок портала",
+  "block.opensource_chaos.kpp_turnstile": "Турникет КПП",
+  "block.opensource_chaos.gcc_compiler_block": "Компилятор GCC (Segfault)",
+  "block.opensource_chaos.viewport_gray_cube": "Серый куб вьюпорта",
+  "item.opensource_chaos.blender_hotkey_cannon": "Хоткей-Пушка Blender",
+  "item.opensource_chaos.rustc_sword": "Меч компилятора rustc",
+  "item.opensource_chaos.bodycam_unit": "Нагрудная камера AXON BODY 4",
+  "item.opensource_chaos.f12_render_key": "Клавиша F12 (Render)",
+  "item.opensource_chaos.kpp_pass": "Бумажный пропуск на КПП",
+  "item.opensource_chaos.audacity_earrape_potion": "Зелье перегруза Audacity (+24dB)"
+}
