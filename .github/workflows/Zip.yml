@@ -1,0 +1,45 @@
+name: Unpack Zip in Repo
+
+on:
+  push:
+    paths:
+      - '*.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip archive into repository
+        run: |
+          shopt -s nullglob
+          for z in *.zip; do
+            echo "Распаковываю $z..."
+            unzip -o "$z" -d temp_out
+            # Удаляем из распакованного папку .github, чтобы GitHub разрешил пуш
+            rm -rf temp_out/.github temp_out/*/.github
+            
+            items=(temp_out/*)
+            if [ ${#items[@]} -eq 1 ] && [ -d "${items[0]}" ]; then
+              cp -rf "${items[0]}"/. .
+            else
+              cp -rf temp_out/. .
+            fi
+            rm -rf temp_out "$z"
+          done
+
+      - name: Commit unpacked files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Unpack zip archive"
+            git push
+          fi
